@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dawid Krzysztof Sladowski — Portfolio</title>
+<style>
+@font-face{ font-family:'Poppins'; font-weight:600 800; src: local('Poppins'); }
+:root{
+  --ink:#17181A;
+  --paper:#F4F1EC;
+  --grey:#8B8B87;
+  --line:#D8D4CB;
+  --accent:#C1512D;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{ scroll-behavior:smooth; }
+body{
+  max-width:560px;
+  margin:0 auto;
+  font-family:'Lato', sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  overflow-x:hidden;
+}
+h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
+
+.reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.in{ opacity:1; transform:none; }
+
+.section{ padding:34px 26px; border-bottom:1px solid var(--line); }
+.label{ font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:10px; }
+
+.hero{
+  position:relative; min-height:88vh; padding:0;
+  background:#111 url('assets/render_1.jpg') center/cover no-repeat;
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+.hero::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(10,10,10,.15) 0%, rgba(10,10,10,.75) 75%, rgba(10,10,10,.92) 100%);
+}
+.hero-inner{ position:relative; padding:28px 26px 30px; color:#fff; }
+.hero-inner .label{ color:var(--accent); }
+.hero-inner h1{ font-size:36px; line-height:1.05; font-weight:800; margin-bottom:8px; }
+.hero-inner .role{ font-size:13px; color:#D9D6CE; font-weight:400; }
+.scroll-cue{ position:absolute; bottom:16px; right:26px; color:#fff; font-size:10px; letter-spacing:1px; animation:bounce 2.2s infinite; }
+@keyframes bounce{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+.cs{ background:#fff; }
+.cs .tag{ display:inline-block; border:1px solid var(--accent); color:var(--accent); font-size:10px; padding:3px 8px; border-radius:20px; font-weight:700; letter-spacing:.5px; margin-bottom:14px;}
+.cs h2{ font-size:26px; margin-bottom:4px; }
+.cs .meta{ font-size:11px; color:var(--grey); margin-bottom:16px; }
+.cs p{ font-size:13.5px; line-height:1.6; margin-bottom:14px; color:#333; }
+.cs-img{ width:100%; border:1px solid var(--line); margin-bottom:6px; display:block; cursor:zoom-in; transition:opacity .2s; }
+.cs-img:hover{ opacity:.85; }
+.cs-img.tall{ height:280px; object-fit:cover; }
+.cs-img.plan{ height:260px; object-fit:contain; background:#fafaf8; }
+.cs-img.strip{ width:100%; height:auto; object-fit:contain; background:#fff; }
+.cs-caption{ font-size:10px; color:var(--grey); margin:0 0 18px; letter-spacing:.3px; display:flex; justify-content:space-between; }
+.cs-caption .zoom{ color:var(--accent); font-weight:700; }
+.cs-quote{ border-left:3px solid var(--accent); padding-left:12px; font-style:italic; font-size:13px; color:#444; margin:18px 0; }
+
+.divider{ position:relative; height:260px; background:#111 url('assets/bg_supsi_duotone.jpg') center 30%/cover no-repeat; }
+.divider .ov{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(17,18,20,.35), rgba(17,18,20,.85)); }
+.divider .txt{ position:relative; height:100%; display:flex; align-items:flex-end; padding:24px 26px; }
+.divider .txt span{ color:#EFEDE7; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
+
+.op h2{ font-size:22px; margin-bottom:16px; }
+.op-card{ position:relative; height:190px; margin-bottom:12px; border:1px solid var(--line); background:#e9e6de; overflow:hidden; cursor:pointer; display:block; text-decoration:none; color:inherit; }
+.op-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+.op-card:hover img{ transform:scale(1.06); }
+.op-card .cap{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(0deg, rgba(23,24,26,.88), transparent); color:#fff; padding:12px 14px; }
+.op-card .cap .n{ font-size:9px; color:var(--accent); font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+.op-card .cap .t{ font-size:15px; font-weight:700; font-family:'Poppins'; }
+
+.about h2{ font-size:22px; margin-bottom:12px; }
+.about p{ font-size:13.5px; line-height:1.65; color:#333; }
+
+.culture{ background:#111; color:#EFEDE7; }
+.culture .label{ color:var(--accent); }
+.culture h2{ font-size:22px; margin-bottom:14px; padding:0 26px; }
+.culture .gaudi{ font-style:italic; font-size:14px; line-height:1.6; border-left:3px solid var(--accent); padding-left:12px; margin:0 26px 22px; color:#D9D6CE; }
+.culture .hint{ font-size:9px; color:#7a7a76; letter-spacing:1px; text-transform:uppercase; padding:0 26px 10px; }
+.tl-scroll{ display:flex; gap:12px; overflow-x:auto; padding:4px 26px 10px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+.tl-scroll::-webkit-scrollbar{ height:4px; }
+.tl-scroll::-webkit-scrollbar-thumb{ background:var(--accent); border-radius:4px; }
+.tcard{ flex:0 0 200px; scroll-snap-align:start; }
+.tcard img{ width:100%; height:150px; object-fit:cover; display:block; border:1px solid #3a3a3a; cursor:zoom-in; }
+.tcard .city{ font-family:'Poppins'; font-size:13px; font-weight:700; margin-top:8px; }
+.tcard .n{ font-size:9px; color:var(--accent); letter-spacing:1px; }
+
+.contact{ background:var(--paper); }
+.contact h2{ font-size:22px; margin-bottom:16px; }
+.contact .row{ font-size:13px; margin-bottom:10px; }
+.contact .row b{ display:block; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--grey); font-weight:700; margin-bottom:2px;}
+.cv-buttons{ display:flex; gap:10px; margin-top:20px; }
+.cv-btn{ flex:1; text-align:center; border:1.5px solid var(--ink); padding:12px 0; font-family:'Poppins'; font-weight:700; font-size:12px; letter-spacing:.5px; text-decoration:none; color:var(--ink); transition:.2s; }
+.cv-btn:hover{ background:var(--ink); color:#fff; }
+.cv-btn.pl{ background:var(--ink); color:#fff; }
+.cv-btn.pl:hover{ background:var(--accent); border-color:var(--accent); }
+.footer-note{ padding:20px 26px 34px; font-size:9px; color:var(--grey); text-align:center; letter-spacing:.5px; }
+
+.lightbox{ position:fixed; inset:0; background:rgba(10,10,10,.94); display:none; align-items:center; justify-content:center; z-index:999; padding:20px; }
+.lightbox.open{ display:flex; }
+.lightbox img{ max-width:100%; max-height:100%; }
+.lightbox .close{ position:absolute; top:18px; right:22px; color:#fff; font-size:22px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<div class="hero reveal in">
+  <div class="hero-inner">
+    <div class="label">Portfolio — Dawid Krzysztof Sladowski</div>
+    <h1>Tecnico di<br>Progettazione</h1>
+    <div class="role">Formazione in Architettura — SUPSI</div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+</div>
+
+<div class="section cs reveal">
+  <span class="tag">Progetto manifesto</span>
+  <h2>The Concept Store</h2>
+  <div class="meta">SUPSI · Progetto II, E3 Architettura dell'agopuntura · A.A. 2022–23 · relatore Arch. Nicola Probst</div>
+  <img class="cs-img tall lb" src="assets/render_1.jpg">
+  <div class="cs-caption"><span>Render con contesto — vista dal sottopassaggio</span></div>
+  <p>Masterplan di gruppo: individuazione di un sottopassaggio invisibile su una strada cantonale trafficata. Intervento individuale: trasformazione in concept store con pareti/setti rotanti che riconfigurano lo spazio espositivo, più un appartamento sperimentale per l'artista in residenza.</p>
+
+  <img class="cs-img plan lb" src="assets/planimetria_1_4000.jpg">
+  <div class="cs-caption"><span>Planimetria</span><span class="zoom">1:4000 · tocca per ingrandire</span></div>
+
+  <img class="cs-img plan lb" src="assets/pianta_pt_aperto.jpg">
+  <div class="cs-caption"><span>Pianta piano terra aperto</span><span class="zoom">1:50 · tocca per ingrandire</span></div>
+
+  <img class="cs-img strip lb" src="assets/prospetto_AA_v2.jpg">
+  <div class="cs-caption"><span>Prospetto AA</span><span class="zoom">1:100 · tocca per ingrandire</span></div>
+
+  <img class="cs-img tall lb" src="assets/render_2.jpg" style="height:220px;">
+  <div class="cs-caption"><span>Render interno — galleria espositiva</span></div>
+
+  <div class="cs-quote">"Flessibilità spaziale ispirata allo Storefront for Art and Architecture di Steven Holl — pareti mobili che ridisegnano il rapporto tra dentro e fuori."</div>
+</div>
+
+<div class="divider reveal">
+  <div class="ov"></div>
+  <div class="txt"><span>SUPSI — Dipartimento Ambiente Costruzioni e Design</span></div>
+</div>
+
+<div class="section op reveal">
+  <div class="label">Altri progetti</div>
+  <h2>Percorso SUPSI &amp; collaborazioni</h2>
+
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_struttura2.jpg">
+    <img src="assets/projects/cover_struttura2.jpg">
+    <div class="cap"><div class="n">Progetto I · E2 · Struttura</div><div class="t">Torre di Osservazione — Magadino</div></div>
+  </a>
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_casadelte.jpg">
+    <img src="assets/projects/cover_casadelte.jpg">
+    <div class="cap"><div class="n">Laboratorio Costruzione III</div><div class="t">Casa del Tè — Morcote</div></div>
+  </a>
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_stockli.jpg">
+    <img src="assets/projects/cover_stockli.jpg">
+    <div class="cap"><div class="n">E3 · Primo anno · Gruppo</div><div class="t">Ampliamento in Muratura a Vista</div></div>
+  </a>
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_masterplan.jpg">
+    <img src="assets/projects/cover_masterplan.jpg">
+    <div class="cap"><div class="n">Progetto III · Gruppo</div><div class="t">Urban Oasis — Masterplan</div></div>
+  </a>
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_condominio.jpg">
+    <img src="assets/projects/cover_condominio.jpg">
+    <div class="cap"><div class="n">Progetto III · Individuale</div><div class="t">Duplex Apartment — Condominio</div></div>
+  </a>
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_lab4.jpg">
+    <img src="assets/projects/cover_lab4.jpg">
+    <div class="cap"><div class="n">Laboratorio Costruzione IV</div><div class="t">Duplex — Sviluppo Tecnico</div></div>
+  </a>
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_vimercate.jpg">
+    <img src="assets/projects/cover_vimercate.jpg">
+    <div class="cap"><div class="n">Progetto realizzato</div><div class="t">Boiserie Girevole — Vimercate</div></div>
+  </a>
+  <a class="op-card lb" href="#" data-full="assets/projects/cover_collab.jpg">
+    <img src="assets/projects/cover_collab.jpg">
+    <div class="cap"><div class="n">Studio Geometra Mauro Corti</div><div class="t">Altre collaborazioni</div></div>
+  </a>
+</div>
+
+<div class="section about reveal">
+  <div class="label">About</div>
+  <h2>Statement</h2>
+  <p>Tecnico con esperienza diretta in cantiere, formazione universitaria in Architettura (SUPSI) e un approccio progettuale orientato alla flessibilità degli spazi. Dal disegno tecnico al cantiere, con un interesse costante per come lo spazio possa adattarsi a usi diversi nel tempo.</p>
+</div>
+
+<div class="section culture reveal" style="padding-left:0; padding-right:0;">
+  <div class="label" style="padding:0 26px;">Cultura del progetto</div>
+  <h2>Viaggi studio</h2>
+  <div class="gaudi">"L'architetto è l'uomo sintetico, capace di vedere le cose nel loro insieme prima che siano realizzate."<br>— Antoni Gaudí</div>
+  <div class="hint">Scorri →</div>
+  <div class="tl-scroll">
+    <div class="tcard"><div class="n">01</div><img class="lb" src="assets/utrecht.jpg"><div class="city">Utrecht</div></div>
+    <div class="tcard"><div class="n">02</div><img class="lb" src="assets/amsterdam.jpg"><div class="city">Amsterdam</div></div>
+    <div class="tcard"><div class="n">03</div><img class="lb" src="assets/rotterdam.jpg"><div class="city">Rotterdam</div></div>
+    <div class="tcard"><div class="n">04</div><img class="lb" src="assets/barcellona.jpg"><div class="city">Barcellona</div></div>
+    <div class="tcard"><div class="n">05</div><img class="lb" src="assets/parcguell.jpg"><div class="city">Parc Güell</div></div>
+    <div class="tcard"><div class="n">06</div><img class="lb" src="assets/winterthur.jpg"><div class="city">Winterthur</div></div>
+  </div>
+</div>
+
+<div class="section contact reveal">
+  <div class="label">Contatti</div>
+  <h2>Parliamone</h2>
+  <div class="row"><b>WhatsApp</b>+39 393 093 2389</div>
+  <div class="row"><b>Tel. Polonia</b>+48 729 935 657</div>
+  <div class="row"><b>Email</b>dawidsladowski19@gmail.com</div>
+  <div class="cv-buttons">
+    <a class="cv-btn pl" href="assets/CV_Sladowski_PL.pdf" target="_blank">CV — PL ↓</a>
+    <a class="cv-btn" href="assets/CV_Sladowski_EN.pdf" target="_blank">CV — EN ↓</a>
+  </div>
+</div>
+<div class="footer-note">© Dawid Krzysztof Sladowski — Portfolio 2026</div>
+
+<div class="lightbox" id="lb">
+  <div class="close" id="lbClose">✕</div>
+  <img id="lbImg" src="">
+</div>
+
+<script>
+document.querySelectorAll('.lb').forEach(function(el){
+  el.addEventListener('click', function(e){
+    e.preventDefault();
+    var src = el.tagName === 'IMG' ? el.src : (el.getAttribute('data-full') || '');
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.getElementById('lbClose').addEventListener('click', function(){
+  document.getElementById('lb').classList.remove('open');
+});
+document.getElementById('lb').addEventListener('click', function(e){
+  if(e.target.id==='lb') e.currentTarget.classList.remove('open');
+});
+
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+
+</body>
+</html>
