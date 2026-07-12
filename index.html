@@ -67,7 +67,8 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 
 .op h2{ font-size:22px; margin-bottom:16px; }
 .op-grid{ display:block; }
-.op-card{ position:relative; height:190px; margin-bottom:12px; border:1px solid var(--line); background:#e9e6de; overflow:hidden; }
+.op-item{ margin-bottom:22px; }
+.op-card{ position:relative; height:190px; border:1px solid var(--line); background:#e9e6de; overflow:hidden; }
 .op-scroll{ display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
 .op-scroll::-webkit-scrollbar{ display:none; }
 .op-slide{ flex:0 0 100%; scroll-snap-align:start; height:100%; }
@@ -83,6 +84,7 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 .op-dots .dot{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.55); border:none; padding:0; cursor:pointer; }
 .op-dots .dot.active{ background:var(--accent); }
 .op-hint{ position:absolute; top:10px; left:10px; font-size:9px; color:#fff; background:rgba(23,24,26,.55); padding:3px 7px; border-radius:10px; letter-spacing:.4px; z-index:5; pointer-events:none; }
+.op-desc{ font-size:12.5px; line-height:1.6; color:#3a3a38; padding:10px 2px 0; }
 
 .about h2{ font-size:22px; margin-bottom:12px; }
 .about p{ font-size:13.5px; line-height:1.65; color:#333; }
@@ -137,8 +139,9 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 
   .op{ max-width:1400px; margin:0 auto; }
   .op h2{ font-size:32px; }
-  .op-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
-  .op-card{ height:260px; margin-bottom:0; }
+  .op-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px 24px; }
+  .op-item{ margin-bottom:0; }
+  .op-card{ height:260px; }
 
   .about{ max-width:1400px; margin:0 auto; }
   .about h2{ font-size:32px; }
@@ -212,6 +215,8 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
   <h2>Ścieżka SUPSI i współprace</h2>
 
   <div class="op-grid">
+
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
     <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
@@ -219,12 +224,15 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
     <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_struttura2.jpg"></div>
-      <div class="op-slide"><img class="lb" src="assets/projects/struttura2_2.jpg"></div>
-      <div class="op-slide"><img class="lb" src="assets/projects/struttura2_3.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/struttura2_2b.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/struttura2_3b.jpg"></div>
     </div>
-    <div class="cap"><div class="n">Projekt I · E2 · Konstrukcja</div><div class="t">Wieża Widokowa — Magadino</div></div>
+    <div class="cap"><div class="n">Projekt I · E2 · Konstrukcja</div><div class="t">Wieża Obserwacyjna — Magadino</div></div>
+  </div>
+  <div class="op-desc">Konstrukcja z drewnianych belek pomyślana jako wieża obserwacyjna dla fauny obszaru Piano di Magadino. Forma o podwójnej krzywiźnie wynika z optymalnego przebiegu sił, zapewniając stabilność przy minimalnym zużyciu materiału. Projekt zrealizowany w parze z Matteo Lubianą.</div>
   </div>
 
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
     <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
@@ -233,11 +241,14 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_casadelte.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/casadelte_2.jpg"></div>
-      <div class="op-slide"><img class="lb" src="assets/projects/casadelte_3.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/casadelte_3b.jpg"></div>
     </div>
     <div class="cap"><div class="n">Laboratorium Budownictwa III</div><div class="t">Dom Herbaciany — Morcote</div></div>
   </div>
+  <div class="op-desc">Dom herbaciany w parku w Morcote, przy trasie z innymi historycznymi domami herbacianymi. Całkowicie symetryczny pawilon wyniesiony na drewnianej, usztywnionej konstrukcji dostosowanej do nachylenia terenu, w technice szkieletu drewnianego.</div>
+  </div>
 
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
     <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
@@ -250,7 +261,10 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
     </div>
     <div class="cap"><div class="n">E3 · Pierwszy rok · Grupa</div><div class="t">Rozbudowa w Cegle Licowej</div></div>
   </div>
+  <div class="op-desc">Ćwiczenie konstrukcyjne pierwszego roku skupione na precyzyjnym opracowaniu muru z cegły licowej. Rozbudowa istniejącego budynku o niewielki aneks roboczy z łazienką, w bardzo kompaktowej przestrzeni. Projekt zrealizowany w parze z Marą Fiorina.</div>
+  </div>
 
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
     <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
@@ -263,7 +277,10 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
     </div>
     <div class="cap"><div class="n">Projekt III · Grupa</div><div class="t">Urban Oasis — Masterplan</div></div>
   </div>
+  <div class="op-desc">Masterplan dla Chiasso powstały po planowanej likwidacji autostrady i przejścia granicznego. Projekt grupowy przywraca skanalizowaną rzekę przepływającą przez miasto, otwierając jej koryto i tworząc wzdłuż niej tarasy oraz promenadę.</div>
+  </div>
 
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
     <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
@@ -276,7 +293,10 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
     </div>
     <div class="cap"><div class="n">Projekt III · Indywidualny</div><div class="t">Apartament Duplex — Kondominium</div></div>
   </div>
+  <div class="op-desc">Projekt „Oddech natury w miejskiej dżungli", rozwinięty z grupowego masterplanu „Urban Oasis". Łączy mieszkania dwupoziomowe i jednopoziomowe; budynek lekko uniesiony nad ziemię i otoczony trawiastym cokołem chroni prywatność mieszkań na parterze.</div>
+  </div>
 
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
     <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
@@ -289,20 +309,27 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
     </div>
     <div class="cap"><div class="n">Laboratorium Budownictwa IV</div><div class="t">Duplex — Rozwinięcie Techniczne</div></div>
   </div>
+  <div class="op-desc">Rozwinięcie techniczno-konstrukcyjne projektu „Duplex Apartment": pięć stratygrafii ścian i stropów oraz detal węzła przesuwnych drzwi-okna w kierunku loggii, dla uzyskania pełnej płaszczyzny między wnętrzem a zewnętrzem.</div>
+  </div>
 
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
-    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button><button class="dot"></button></div>
     <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
     <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_vimercate.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/vimercate_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/vimercate_3.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/vimercate_4.jpg"></div>
     </div>
     <div class="cap"><div class="n">Projekt zrealizowany</div><div class="t">Obrotowa Boazeria — Vimercate</div></div>
   </div>
+  <div class="op-desc">Projekt wnętrza mieszkania w Vimercate łączący kuchnię i salon w jedną przestrzeń. Czarna boazeria pełni funkcję ściany działowej, z w pełni płaską, obrotową telewizją zaprojektowaną na indywidualne zamówienie.</div>
+  </div>
 
+  <div class="op-item">
   <div class="op-card">
     <div class="op-hint">⇄ przesuń</div>
     <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
@@ -310,11 +337,14 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
     <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_collab.jpg"></div>
-      <div class="op-slide"><img class="lb" src="assets/projects/collab_2.jpg"></div>
-      <div class="op-slide"><img class="lb" src="assets/projects/collab_3.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/collab_2b.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/collab_3b.jpg"></div>
     </div>
     <div class="cap"><div class="n">Studio Mauro Corti</div><div class="t">Inne współprace</div></div>
   </div>
+  <div class="op-desc">Wsparcie techniczne i rysunkowe dla zewnętrznych studiów podczas pracy w Studio Mauro Corti: współpraca z polskim studiem Karpiel Steindel, rozbudowa Chalet Gabriele, dach zielony willi w Tremezzinie oraz odzysk poddasza gotyckiej willi w Bellagio.</div>
+  </div>
+
   </div>
 </div>
 
@@ -325,8 +355,8 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 </div>
 
 <div class="section culture reveal" style="padding-left:0; padding-right:0;">
-  <div class="label" style="padding:0 26px;">Kultura projektowania</div>
-  <h2>Podróże studyjne</h2>
+  <div class="label" style="padding:0 26px;">Kultura projektowa</div>
+  <h2>Podróże</h2>
   <div class="gaudi">„Architekt jest człowiekiem syntezy, zdolnym dostrzec rzeczy w ich całości, zanim zostaną zrealizowane."<br>— Antoni Gaudí</div>
   <div class="hint">Przesuń →</div>
   <div class="tl-scroll">
@@ -380,7 +410,7 @@ var io = new IntersectionObserver(function(entries){
 }, {threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-/* Carousel controls for "Altri progetti" cards */
+/* Carousel controls for "Inne projekty" cards */
 document.querySelectorAll('.op-card').forEach(function(card){
   var scroll = card.querySelector('.op-scroll');
   var slides = card.querySelectorAll('.op-slide');
