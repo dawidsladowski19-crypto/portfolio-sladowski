@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -68,15 +68,21 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 .op h2{ font-size:22px; margin-bottom:16px; }
 .op-grid{ display:block; }
 .op-card{ position:relative; height:190px; margin-bottom:12px; border:1px solid var(--line); background:#e9e6de; overflow:hidden; }
-.op-scroll{ display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
-.op-scroll::-webkit-scrollbar{ height:3px; }
-.op-scroll::-webkit-scrollbar-thumb{ background:var(--accent); }
+.op-scroll{ display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.op-scroll::-webkit-scrollbar{ display:none; }
 .op-slide{ flex:0 0 100%; scroll-snap-align:start; height:100%; }
 .op-slide img{ width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; }
-.op-card .cap{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(0deg, rgba(23,24,26,.88), transparent); color:#fff; padding:12px 14px; pointer-events:none; display:flex; justify-content:space-between; align-items:flex-end; }
+.op-card .cap{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(0deg, rgba(23,24,26,.88), transparent); color:#fff; padding:12px 14px; pointer-events:none; }
 .op-card .cap .n{ font-size:9px; color:var(--accent); font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
 .op-card .cap .t{ font-size:15px; font-weight:700; font-family:'Poppins'; }
-.op-card .cap .more{ font-size:9px; color:#D9D6CE; letter-spacing:.5px; white-space:nowrap; padding-left:8px; }
+.op-nav{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(23,24,26,.55); color:#fff; border:none; width:30px; height:30px; border-radius:50%; font-size:17px; cursor:pointer; z-index:5; display:flex; align-items:center; justify-content:center; line-height:1; transition:background .2s; }
+.op-nav:hover{ background:var(--accent); }
+.op-nav.prev{ left:8px; }
+.op-nav.next{ right:8px; }
+.op-dots{ position:absolute; top:10px; right:10px; display:flex; gap:5px; z-index:5; }
+.op-dots .dot{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.55); border:none; padding:0; cursor:pointer; }
+.op-dots .dot.active{ background:var(--accent); }
+.op-hint{ position:absolute; top:10px; left:10px; font-size:9px; color:#fff; background:rgba(23,24,26,.55); padding:3px 7px; border-radius:10px; letter-spacing:.4px; z-index:5; pointer-events:none; }
 
 .about h2{ font-size:22px; margin-bottom:12px; }
 .about p{ font-size:13.5px; line-height:1.65; color:#333; }
@@ -122,11 +128,12 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
   .cs{ max-width:1400px; margin:0 auto; }
   .cs-inner{ display:grid; grid-template-columns: 380px 1fr; gap:48px; align-items:start; }
   .cs .tag, .cs h2, .cs .meta, .cs p, .cs-quote{ grid-column:1; }
-  .cs-gallery{ grid-column:2; grid-row: 1 / span 6; display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:start; }
-  .cs-img.tall{ height:320px; grid-column:1 / span 2; }
-  .cs-img.plan{ height:300px; }
-  .cs-img.strip{ grid-column:1 / span 2; }
-  .cs-caption{ margin-bottom:8px; }
+  .cs-gallery{ grid-column:2; grid-row: 1 / span 6; display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; align-content:start; }
+  .cs-gallery .cs-img.tall{ height:320px; grid-column:1 / span 2; }
+  .cs-gallery .cs-img.plan{ height:300px; }
+  .cs-gallery .cs-img.strip{ grid-column:1 / span 2; }
+  .cs-gallery .cs-caption{ grid-column:auto; margin-bottom:8px; }
+  .cs-gallery .cs-caption.full{ grid-column:1 / span 2; }
 
   .op{ max-width:1400px; margin:0 auto; }
   .op h2{ font-size:32px; }
@@ -162,140 +169,181 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 <div class="hero reveal in">
   <div class="hero-inner">
     <div class="label">Portfolio — Dawid Krzysztof Sladowski</div>
-    <h1>Tecnico di<br>Progettazione</h1>
-    <div class="role">Formazione in Architettura — SUPSI</div>
+    <h1>Technik<br>Projektant</h1>
+    <div class="role">Wykształcenie architektoniczne — SUPSI</div>
   </div>
-  <div class="scroll-cue">SCROLL ↓</div>
+  <div class="scroll-cue">PRZEWIŃ ↓</div>
 </div>
 
 <div class="section cs reveal">
   <div class="cs-inner">
-  <span class="tag">Progetto manifesto</span>
+  <span class="tag">Projekt flagowy</span>
   <h2>The Concept Store</h2>
-  <div class="meta">SUPSI · Progetto II, E3 Architettura dell'agopuntura · A.A. 2022–23 · relatore Arch. Nicola Probst</div>
-  <p>Masterplan di gruppo: individuazione di un sottopassaggio invisibile su una strada cantonale trafficata. Intervento individuale: trasformazione in concept store con pareti/setti rotanti che riconfigurano lo spazio espositivo, più un appartamento sperimentale per l'artista in residenza.</p>
-  <div class="cs-quote">"Flessibilità spaziale ispirata allo Storefront for Art and Architecture di Steven Holl — pareti mobili che ridisegnano il rapporto tra dentro e fuori."</div>
+  <div class="meta">SUPSI · Projekt II, E3 Architektura Akupunktury · Rok akad. 2022–23 · promotor Arch. Nicola Probst</div>
+  <p>Masterplan grupowy: zidentyfikowanie niewidocznego przejścia podziemnego przy ruchliwej drodze kantonalnej. Interwencja indywidualna: przekształcenie w concept store z obrotowymi ściankami działowymi rekonfigurującymi przestrzeń wystawienniczą, wraz z eksperymentalnym mieszkaniem dla artysty rezydenta.</p>
+  <div class="cs-quote">„Elastyczność przestrzenna inspirowana Storefront for Art and Architecture Stevena Holla — ruchome ściany na nowo definiujące relację między wnętrzem a zewnętrzem."</div>
 
   <div class="cs-gallery">
     <img class="cs-img tall lb" src="assets/render_1.jpg">
+    <div class="cs-caption full"><span>Wizualizacja z kontekstem — widok z przejścia podziemnego</span></div>
+
     <img class="cs-img plan lb" src="assets/planimetria_1_4000.jpg">
+    <div class="cs-caption"><span>Plan sytuacyjny</span><span class="zoom">1:4000</span></div>
+
     <img class="cs-img plan lb" src="assets/pianta_pt_aperto.jpg">
+    <div class="cs-caption"><span>Rzut parteru — otwarty</span><span class="zoom">1:50</span></div>
+
     <img class="cs-img strip lb" src="assets/prospetto_AA_v2.jpg">
+    <div class="cs-caption full"><span>Elewacja AA</span><span class="zoom">1:100</span></div>
+
     <img class="cs-img tall lb" src="assets/render_2.jpg" style="height:220px;">
+    <div class="cs-caption full"><span>Wizualizacja wnętrza — galeria wystawowa</span></div>
   </div>
   </div>
 </div>
 
 <div class="divider reveal">
   <div class="ov"></div>
-  <div class="txt"><span>SUPSI — Dipartimento Ambiente Costruzioni e Design</span></div>
+  <div class="txt"><span>SUPSI — Wydział Środowiska, Budownictwa i Designu</span></div>
 </div>
 
 <div class="section op reveal">
-  <div class="label">Altri progetti</div>
-  <h2>Percorso SUPSI &amp; collaborazioni</h2>
+  <div class="label">Inne projekty</div>
+  <h2>Ścieżka SUPSI i współprace</h2>
 
   <div class="op-grid">
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_struttura2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/struttura2_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/struttura2_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">Progetto I · E2 · Struttura</div><div class="t">Torre di Osservazione — Magadino</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">Projekt I · E2 · Konstrukcja</div><div class="t">Wieża Widokowa — Magadino</div></div>
   </div>
 
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_casadelte.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/casadelte_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/casadelte_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">Laboratorio Costruzione III</div><div class="t">Casa del Tè — Morcote</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">Laboratorium Budownictwa III</div><div class="t">Dom Herbaciany — Morcote</div></div>
   </div>
 
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_stockli.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/stockli_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/stockli_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">E3 · Primo anno · Gruppo</div><div class="t">Ampliamento in Muratura a Vista</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">E3 · Pierwszy rok · Grupa</div><div class="t">Rozbudowa w Cegle Licowej</div></div>
   </div>
 
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_masterplan.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/masterplan_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/masterplan_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">Progetto III · Gruppo</div><div class="t">Urban Oasis — Masterplan</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">Projekt III · Grupa</div><div class="t">Urban Oasis — Masterplan</div></div>
   </div>
 
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_condominio.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/condominio_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/condominio_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">Progetto III · Individuale</div><div class="t">Duplex Apartment — Condominio</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">Projekt III · Indywidualny</div><div class="t">Apartament Duplex — Kondominium</div></div>
   </div>
 
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_lab4.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/lab4_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/lab4_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">Laboratorio Costruzione IV</div><div class="t">Duplex — Sviluppo Tecnico</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">Laboratorium Budownictwa IV</div><div class="t">Duplex — Rozwinięcie Techniczne</div></div>
   </div>
 
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_vimercate.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/vimercate_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/vimercate_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">Progetto realizzato</div><div class="t">Boiserie Girevole — Vimercate</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">Projekt zrealizowany</div><div class="t">Obrotowa Boazeria — Vimercate</div></div>
   </div>
 
   <div class="op-card">
+    <div class="op-hint">⇄ przesuń</div>
+    <div class="op-dots"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+    <button class="op-nav prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="op-nav next" aria-label="Następne zdjęcie">›</button>
     <div class="op-scroll">
       <div class="op-slide"><img class="lb" src="assets/projects/cover_collab.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/collab_2.jpg"></div>
       <div class="op-slide"><img class="lb" src="assets/projects/collab_3.jpg"></div>
     </div>
-    <div class="cap"><div><div class="n">Studio Geometra Mauro Corti</div><div class="t">Altre collaborazioni</div></div><span class="more">⇄ 3 immagini</span></div>
+    <div class="cap"><div class="n">Studio Mauro Corti</div><div class="t">Inne współprace</div></div>
   </div>
   </div>
 </div>
 
 <div class="section about reveal">
-  <div class="label">About</div>
-  <h2>Statement</h2>
-  <p>Tecnico con esperienza diretta in cantiere, formazione universitaria in Architettura (SUPSI) e un approccio progettuale orientato alla flessibilità degli spazi. Dal disegno tecnico al cantiere, con un interesse costante per come lo spazio possa adattarsi a usi diversi nel tempo.</p>
+  <div class="label">O mnie</div>
+  <h2>Profil</h2>
+  <p>Technik z bezpośrednim doświadczeniem na budowie, wykształceniem uniwersyteckim w dziedzinie Architektury (SUPSI) oraz podejściem projektowym skoncentrowanym na elastyczności przestrzeni. Od rysunku technicznego po plac budowy — ze stałym zainteresowaniem tym, jak przestrzeń może dostosowywać się do różnych zastosowań w czasie.</p>
 </div>
 
 <div class="section culture reveal" style="padding-left:0; padding-right:0;">
-  <div class="label" style="padding:0 26px;">Cultura del progetto</div>
-  <h2>Viaggi studio</h2>
-  <div class="gaudi">"L'architetto è l'uomo sintetico, capace di vedere le cose nel loro insieme prima che siano realizzate."<br>— Antoni Gaudí</div>
-  <div class="hint">Scorri →</div>
+  <div class="label" style="padding:0 26px;">Kultura projektowania</div>
+  <h2>Podróże studyjne</h2>
+  <div class="gaudi">„Architekt jest człowiekiem syntezy, zdolnym dostrzec rzeczy w ich całości, zanim zostaną zrealizowane."<br>— Antoni Gaudí</div>
+  <div class="hint">Przesuń →</div>
   <div class="tl-scroll">
     <div class="tcard"><div class="n">01</div><img class="lb" src="assets/utrecht.jpg"><div class="city">Utrecht</div></div>
     <div class="tcard"><div class="n">02</div><img class="lb" src="assets/amsterdam.jpg"><div class="city">Amsterdam</div></div>
     <div class="tcard"><div class="n">03</div><img class="lb" src="assets/rotterdam.jpg"><div class="city">Rotterdam</div></div>
-    <div class="tcard"><div class="n">04</div><img class="lb" src="assets/barcellona.jpg"><div class="city">Barcellona</div></div>
-    <div class="tcard"><div class="n">05</div><img class="lb" src="assets/parcguell.jpg"><div class="city">Parc Güell</div></div>
+    <div class="tcard"><div class="n">04</div><img class="lb" src="assets/barcellona.jpg"><div class="city">Barcelona</div></div>
+    <div class="tcard"><div class="n">05</div><img class="lb" src="assets/parcguell.jpg"><div class="city">Park Güell</div></div>
     <div class="tcard"><div class="n">06</div><img class="lb" src="assets/winterthur.jpg"><div class="city">Winterthur</div></div>
   </div>
 </div>
 
 <div class="section contact reveal">
-  <div class="label">Contatti</div>
-  <h2>Parliamone</h2>
+  <div class="label">Kontakt</div>
+  <h2>Porozmawiajmy</h2>
   <div class="row"><b>WhatsApp</b>+39 393 093 2389</div>
-  <div class="row"><b>Tel. Polonia</b>+48 729 935 657</div>
+  <div class="row"><b>Tel. (Polska)</b>+48 729 935 657</div>
   <div class="row"><b>Email</b>dawidsladowski19@gmail.com</div>
   <div class="cv-buttons">
     <a class="cv-btn pl" href="assets/CV_Sladowski_PL.pdf" target="_blank">CV — PL ↓</a>
@@ -331,6 +379,34 @@ var io = new IntersectionObserver(function(entries){
   });
 }, {threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* Carousel controls for "Altri progetti" cards */
+document.querySelectorAll('.op-card').forEach(function(card){
+  var scroll = card.querySelector('.op-scroll');
+  var slides = card.querySelectorAll('.op-slide');
+  var dots = card.querySelectorAll('.dot');
+  var prev = card.querySelector('.op-nav.prev');
+  var next = card.querySelector('.op-nav.next');
+  var idx = 0;
+  var ignoreScroll = false;
+
+  function goTo(i){
+    idx = (i + slides.length) % slides.length;
+    ignoreScroll = true;
+    scroll.scrollTo({ left: scroll.clientWidth * idx, behavior:'smooth' });
+    dots.forEach(function(d,j){ d.classList.toggle('active', j===idx); });
+    setTimeout(function(){ ignoreScroll = false; }, 500);
+  }
+  prev.addEventListener('click', function(e){ e.preventDefault(); goTo(idx-1); });
+  next.addEventListener('click', function(e){ e.preventDefault(); goTo(idx+1); });
+  dots.forEach(function(d, j){ d.addEventListener('click', function(e){ e.preventDefault(); goTo(j); }); });
+  scroll.addEventListener('scroll', function(){
+    if(ignoreScroll) return;
+    var i = Math.round(scroll.scrollLeft / scroll.clientWidth);
+    idx = i;
+    dots.forEach(function(d,j){ d.classList.toggle('active', j===i); });
+  });
+});
 </script>
 
 </body>
