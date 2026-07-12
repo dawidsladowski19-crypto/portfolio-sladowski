@@ -16,7 +16,6 @@
 *{box-sizing:border-box; margin:0; padding:0;}
 html{ scroll-behavior:smooth; }
 body{
-  max-width:560px;
   margin:0 auto;
   font-family:'Lato', sans-serif;
   color:var(--ink);
@@ -67,12 +66,17 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 .divider .txt span{ color:#EFEDE7; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
 
 .op h2{ font-size:22px; margin-bottom:16px; }
-.op-card{ position:relative; height:190px; margin-bottom:12px; border:1px solid var(--line); background:#e9e6de; overflow:hidden; cursor:pointer; display:block; text-decoration:none; color:inherit; }
-.op-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
-.op-card:hover img{ transform:scale(1.06); }
-.op-card .cap{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(0deg, rgba(23,24,26,.88), transparent); color:#fff; padding:12px 14px; }
+.op-grid{ display:block; }
+.op-card{ position:relative; height:190px; margin-bottom:12px; border:1px solid var(--line); background:#e9e6de; overflow:hidden; }
+.op-scroll{ display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+.op-scroll::-webkit-scrollbar{ height:3px; }
+.op-scroll::-webkit-scrollbar-thumb{ background:var(--accent); }
+.op-slide{ flex:0 0 100%; scroll-snap-align:start; height:100%; }
+.op-slide img{ width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; }
+.op-card .cap{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(0deg, rgba(23,24,26,.88), transparent); color:#fff; padding:12px 14px; pointer-events:none; display:flex; justify-content:space-between; align-items:flex-end; }
 .op-card .cap .n{ font-size:9px; color:var(--accent); font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
 .op-card .cap .t{ font-size:15px; font-weight:700; font-family:'Poppins'; }
+.op-card .cap .more{ font-size:9px; color:#D9D6CE; letter-spacing:.5px; white-space:nowrap; padding-left:8px; }
 
 .about h2{ font-size:22px; margin-bottom:12px; }
 .about p{ font-size:13.5px; line-height:1.65; color:#333; }
@@ -105,6 +109,52 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 .lightbox.open{ display:flex; }
 .lightbox img{ max-width:100%; max-height:100%; }
 .lightbox .close{ position:absolute; top:18px; right:22px; color:#fff; font-size:22px; cursor:pointer; }
+
+/* ============ DESKTOP / WIDE SCREENS ============ */
+@media (min-width: 900px){
+  .section{ padding:64px 48px; }
+  .hero-inner{ padding:0 48px 64px; }
+  .hero-inner h1{ font-size:64px; }
+  .hero-inner .role{ font-size:16px; }
+  .hero-inner .label{ font-size:12px; }
+  .divider .txt{ padding:24px 48px; }
+
+  .cs{ max-width:1400px; margin:0 auto; }
+  .cs-inner{ display:grid; grid-template-columns: 380px 1fr; gap:48px; align-items:start; }
+  .cs .tag, .cs h2, .cs .meta, .cs p, .cs-quote{ grid-column:1; }
+  .cs-gallery{ grid-column:2; grid-row: 1 / span 6; display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:start; }
+  .cs-img.tall{ height:320px; grid-column:1 / span 2; }
+  .cs-img.plan{ height:300px; }
+  .cs-img.strip{ grid-column:1 / span 2; }
+  .cs-caption{ margin-bottom:8px; }
+
+  .op{ max-width:1400px; margin:0 auto; }
+  .op h2{ font-size:32px; }
+  .op-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .op-card{ height:260px; margin-bottom:0; }
+
+  .about{ max-width:1400px; margin:0 auto; }
+  .about h2{ font-size:32px; }
+  .about p{ max-width:760px; font-size:15px; }
+
+  .culture h2{ font-size:32px; padding:0 48px; }
+  .culture .gaudi{ margin:0 48px 26px; font-size:16px; max-width:760px; }
+  .culture .hint{ padding:0 48px 12px; }
+  .tl-scroll{ padding:4px 48px 14px; }
+  .tcard{ flex:0 0 230px; }
+  .tcard img{ height:170px; }
+
+  .contact{ max-width:1400px; margin:0 auto; }
+  .contact h2{ font-size:32px; }
+  .cv-buttons{ max-width:400px; }
+}
+
+@media (min-width: 1500px){
+  .section{ padding-left: calc((100vw - 1400px)/2); padding-right: calc((100vw - 1400px)/2); }
+  .hero-inner{ padding-left: calc((100vw - 1400px)/2); padding-right: calc((100vw - 1400px)/2); }
+  .divider .txt{ padding-left: calc((100vw - 1400px)/2); padding-right: calc((100vw - 1400px)/2); }
+  .culture h2, .culture .gaudi, .culture .hint, .tl-scroll{ padding-left: calc((100vw - 1400px)/2); padding-right: calc((100vw - 1400px)/2); }
+}
 </style>
 </head>
 <body>
@@ -119,26 +169,21 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
 </div>
 
 <div class="section cs reveal">
+  <div class="cs-inner">
   <span class="tag">Progetto manifesto</span>
   <h2>The Concept Store</h2>
   <div class="meta">SUPSI · Progetto II, E3 Architettura dell'agopuntura · A.A. 2022–23 · relatore Arch. Nicola Probst</div>
-  <img class="cs-img tall lb" src="assets/render_1.jpg">
-  <div class="cs-caption"><span>Render con contesto — vista dal sottopassaggio</span></div>
   <p>Masterplan di gruppo: individuazione di un sottopassaggio invisibile su una strada cantonale trafficata. Intervento individuale: trasformazione in concept store con pareti/setti rotanti che riconfigurano lo spazio espositivo, più un appartamento sperimentale per l'artista in residenza.</p>
-
-  <img class="cs-img plan lb" src="assets/planimetria_1_4000.jpg">
-  <div class="cs-caption"><span>Planimetria</span><span class="zoom">1:4000 · tocca per ingrandire</span></div>
-
-  <img class="cs-img plan lb" src="assets/pianta_pt_aperto.jpg">
-  <div class="cs-caption"><span>Pianta piano terra aperto</span><span class="zoom">1:50 · tocca per ingrandire</span></div>
-
-  <img class="cs-img strip lb" src="assets/prospetto_AA_v2.jpg">
-  <div class="cs-caption"><span>Prospetto AA</span><span class="zoom">1:100 · tocca per ingrandire</span></div>
-
-  <img class="cs-img tall lb" src="assets/render_2.jpg" style="height:220px;">
-  <div class="cs-caption"><span>Render interno — galleria espositiva</span></div>
-
   <div class="cs-quote">"Flessibilità spaziale ispirata allo Storefront for Art and Architecture di Steven Holl — pareti mobili che ridisegnano il rapporto tra dentro e fuori."</div>
+
+  <div class="cs-gallery">
+    <img class="cs-img tall lb" src="assets/render_1.jpg">
+    <img class="cs-img plan lb" src="assets/planimetria_1_4000.jpg">
+    <img class="cs-img plan lb" src="assets/pianta_pt_aperto.jpg">
+    <img class="cs-img strip lb" src="assets/prospetto_AA_v2.jpg">
+    <img class="cs-img tall lb" src="assets/render_2.jpg" style="height:220px;">
+  </div>
+  </div>
 </div>
 
 <div class="divider reveal">
@@ -150,38 +195,79 @@ h1,h2,h3,.label{ font-family:'Poppins', sans-serif; }
   <div class="label">Altri progetti</div>
   <h2>Percorso SUPSI &amp; collaborazioni</h2>
 
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_struttura2.jpg">
-    <img src="assets/projects/cover_struttura2.jpg">
-    <div class="cap"><div class="n">Progetto I · E2 · Struttura</div><div class="t">Torre di Osservazione — Magadino</div></div>
-  </a>
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_casadelte.jpg">
-    <img src="assets/projects/cover_casadelte.jpg">
-    <div class="cap"><div class="n">Laboratorio Costruzione III</div><div class="t">Casa del Tè — Morcote</div></div>
-  </a>
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_stockli.jpg">
-    <img src="assets/projects/cover_stockli.jpg">
-    <div class="cap"><div class="n">E3 · Primo anno · Gruppo</div><div class="t">Ampliamento in Muratura a Vista</div></div>
-  </a>
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_masterplan.jpg">
-    <img src="assets/projects/cover_masterplan.jpg">
-    <div class="cap"><div class="n">Progetto III · Gruppo</div><div class="t">Urban Oasis — Masterplan</div></div>
-  </a>
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_condominio.jpg">
-    <img src="assets/projects/cover_condominio.jpg">
-    <div class="cap"><div class="n">Progetto III · Individuale</div><div class="t">Duplex Apartment — Condominio</div></div>
-  </a>
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_lab4.jpg">
-    <img src="assets/projects/cover_lab4.jpg">
-    <div class="cap"><div class="n">Laboratorio Costruzione IV</div><div class="t">Duplex — Sviluppo Tecnico</div></div>
-  </a>
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_vimercate.jpg">
-    <img src="assets/projects/cover_vimercate.jpg">
-    <div class="cap"><div class="n">Progetto realizzato</div><div class="t">Boiserie Girevole — Vimercate</div></div>
-  </a>
-  <a class="op-card lb" href="#" data-full="assets/projects/cover_collab.jpg">
-    <img src="assets/projects/cover_collab.jpg">
-    <div class="cap"><div class="n">Studio Geometra Mauro Corti</div><div class="t">Altre collaborazioni</div></div>
-  </a>
+  <div class="op-grid">
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_struttura2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/struttura2_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/struttura2_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">Progetto I · E2 · Struttura</div><div class="t">Torre di Osservazione — Magadino</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_casadelte.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/casadelte_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/casadelte_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">Laboratorio Costruzione III</div><div class="t">Casa del Tè — Morcote</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_stockli.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/stockli_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/stockli_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">E3 · Primo anno · Gruppo</div><div class="t">Ampliamento in Muratura a Vista</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_masterplan.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/masterplan_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/masterplan_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">Progetto III · Gruppo</div><div class="t">Urban Oasis — Masterplan</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_condominio.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/condominio_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/condominio_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">Progetto III · Individuale</div><div class="t">Duplex Apartment — Condominio</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_lab4.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/lab4_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/lab4_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">Laboratorio Costruzione IV</div><div class="t">Duplex — Sviluppo Tecnico</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_vimercate.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/vimercate_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/vimercate_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">Progetto realizzato</div><div class="t">Boiserie Girevole — Vimercate</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+
+  <div class="op-card">
+    <div class="op-scroll">
+      <div class="op-slide"><img class="lb" src="assets/projects/cover_collab.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/collab_2.jpg"></div>
+      <div class="op-slide"><img class="lb" src="assets/projects/collab_3.jpg"></div>
+    </div>
+    <div class="cap"><div><div class="n">Studio Geometra Mauro Corti</div><div class="t">Altre collaborazioni</div></div><span class="more">⇄ 3 immagini</span></div>
+  </div>
+  </div>
 </div>
 
 <div class="section about reveal">
